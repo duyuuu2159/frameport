@@ -1,0 +1,15 @@
+{
+  "name": "frameport",
+  "version": "1.0.0",
+  "description": "Capture video stills and share storyboards offline, without uploading a movie.",
+  "main": "src/core.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/package.test.cjs",
+    "portable": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["storyboard", "video", "frame-capture", "contact-sheet", "offline"],
+  "files": ["index.html", "src/", "tools/", "tests/", "docs/", "examples/", "README.zh-CN.md"]
+}

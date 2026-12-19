@@ -1,0 +1,38 @@
+{
+  "format": "frameport",
+  "version": 1,
+  "title": "Last Train West",
+  "source": {
+    "kind": "film",
+    "duration": 30000,
+    "width": 1600,
+    "height": 900
+  },
+  "playhead": 12400,
+  "entries": [
+    {
+      "ms": 2100,
+      "note": "First light"
+    },
+    {
+      "ms": 7050,
+      "note": "Platform seven"
+    },
+    {
+      "ms": 12400,
+      "note": "Over the viaduct"
+    },
+    {
+      "ms": 17400,
+      "note": "Window seats"
+    },
+    {
+      "ms": 22350,
+      "note": "The last ridge"
+    },
+    {
+      "ms": 27600,
+      "note": "Blue hour"
+    }
+  ]
+}

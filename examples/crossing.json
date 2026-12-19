@@ -1,0 +1,39 @@
+{
+  "format": "frameport",
+  "version": 1,
+  "title": "Crossing · 山间列车",
+  "source": {
+    "kind": "local",
+    "width": 640,
+    "height": 360,
+    "duration": 15000,
+    "bytes": 741420
+  },
+  "playhead": 6250,
+  "entries": [
+    {
+      "ms": 1250,
+      "note": "Establish the valley · 山谷远景"
+    },
+    {
+      "ms": 3500,
+      "note": "Hold on platform seven · 七号站台停留一拍"
+    },
+    {
+      "ms": 6250,
+      "note": "Cut on the crossing · 在桥上切镜"
+    },
+    {
+      "ms": 8750,
+      "note": "Match the carriage windows · 车窗特写"
+    },
+    {
+      "ms": 11250,
+      "note": "Pull back at sunset · 夕照中拉远"
+    },
+    {
+      "ms": 13750,
+      "note": "End on the headlight · 以车灯收尾"
+    }
+  ]
+}

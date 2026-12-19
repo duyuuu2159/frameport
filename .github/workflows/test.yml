@@ -1,0 +1,38 @@
+name: FramePort checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  node:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node tools/inline.cjs dist/frameport.html
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install optional QA driver outside the app
+        run: npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright-core@1.66.1
+      - name: Test both file entries in offline browser contexts
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export BROWSER_EXE="$(command -v google-chrome)"
+          node tools/inline.cjs dist/frameport.html
+          QA_OUT=dist/source node tests/browser.cjs
+          STUDIO_PATH=dist/frameport.html QA_OUT=dist/portable node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frameport-portable
+          path: dist/frameport.html

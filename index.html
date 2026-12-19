@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data: blob:; media-src blob:; frame-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>FramePort</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 38 36" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M2 6a4 4 0 0 1 4-4h25l-6 7H10v7l-8 9z"/>
+        <path fill="currentColor" d="M36 11v19a4 4 0 0 1-4 4H7l6-7h15v-7z"/>
+        <path fill="currentColor" d="m15 12 10 6-10 6z"/>
+      </svg>
+      FramePort
+    </div>
+    <div class="nameplate">
+      <button id="title" class="bare" data-hint="rename"><span dir="auto"></span><i data-icon="pen"></i></button>
+      <span id="demo" data-text="sampleFilm"></span>
+    </div>
+    <nav>
+      <button id="openVideo" data-hint="openVideo"><i data-icon="folder"></i><span data-text="openVideo"></span></button>
+      <button id="project" class="bare" data-hint="project" aria-haspopup="true"><i data-icon="file"></i><span data-text="project"></span><i data-icon="down"></i></button>
+      <button id="lang" class="bare" lang="zh-CN" data-hint="switchLang"><i data-icon="globe"></i><span>中文</span></button>
+      <button id="export" class="primary" data-hint="export"><i data-icon="out"></i><span data-text="export"></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="desk" aria-labelledby="source">
+      <div class="source-row">
+        <h1 id="source" data-text="preview"></h1>
+        <span id="meta"></span>
+      </div>
+      <div id="player">
+        <div id="screen" role="img"></div>
+        <div class="transport">
+          <div class="scrub">
+            <div class="groove"><div id="played"></div><div id="pins"></div></div>
+            <input id="seek" type="range" min="0" max="30000" step="1" value="12400" data-hint="seek">
+            <output id="hoverTime" for="seek" hidden></output>
+          </div>
+          <div class="controls">
+            <div class="playback">
+              <button id="back" class="bare icon" data-hint="back"><i data-icon="back"></i></button>
+              <button id="play" class="bare icon" data-hint="play"><i data-icon="play"></i></button>
+              <button id="next" class="bare icon" data-hint="next"><i data-icon="next"></i></button>
+            </div>
+            <div class="timer">
+              <button id="clock" class="bare" data-hint="jump">00:12.400</button><span>/</span>
+              <span id="end">00:30.000</span>
+            </div>
+            <div class="settings">
+              <select id="rate" data-hint="speed">
+                <option value=".25">0.25×</option><option value=".5">0.5×</option>
+                <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+              </select>
+              <button id="mute" class="bare icon" data-hint="unmute" hidden><i data-icon="mute"></i></button>
+              <button id="expand" class="bare icon" data-hint="expand"><i data-icon="expand"></i></button>
+            </div>
+            <button id="capture" class="primary" data-hint="captureKey"><i data-icon="capture"></i><span data-text="capture"></span><kbd>C</kbd></button>
+          </div>
+        </div>
+      </div>
+      <section class="sampling" aria-labelledby="samplingTitle">
+        <div class="sample-heading">
+          <h2 id="samplingTitle"><i data-icon="stack"></i><span data-text="even"></span></h2>
+          <button id="resetRange" class="bare" data-text="resetRange"></button>
+        </div>
+        <div class="sample-fields">
+          <div class="field">
+            <label for="count" data-text="count"></label>
+            <div class="input">
+              <button id="minus" class="bare icon" data-hint="less"><i data-icon="minus"></i></button>
+              <input type="number" inputmode="numeric" min="1" max="36" value="6" id="count">
+              <button id="plus" class="bare icon" data-hint="more"><i data-icon="plus"></i></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="start" data-text="from"></label>
+            <div class="input">
+              <input id="start" maxlength="12" spellcheck="false" value="00:00.000">
+              <button id="markIn" class="bare icon" data-hint="markIn"><i data-icon="in"></i></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="finish" data-text="to"></label>
+            <div class="input">
+              <input id="finish" maxlength="12" spellcheck="false" value="00:30.000">
+              <button id="markOut" class="bare icon" data-hint="markOut"><i data-icon="stop"></i></button>
+            </div>
+          </div>
+          <button id="sample" data-hint="centers"><i data-icon="sample"></i><span data-text="sample"></span></button>
+        </div>
+      </section>
+      <div class="help-row">
+        <div><i data-icon="info"></i><span data-text="approximate"></span></div>
+        <button id="help" class="bare" data-hint="help"><i data-icon="keyboard"></i><span data-text="shortcuts"></span></button>
+      </div>
+    </section>
+
+    <aside aria-labelledby="boardTitle">
+      <div class="board-header">
+        <h2 id="boardTitle"><span data-text="board"></span><span id="total">6</span></h2>
+        <div>
+          <button id="undo" class="bare icon" data-hint="undo"><i data-icon="undo"></i></button>
+          <button id="redo" class="bare icon" data-hint="redo"><i data-icon="redo"></i></button>
+          <button id="sort" class="bare icon" data-hint="sort"><i data-icon="sort"></i></button>
+          <button id="clear" class="bare icon" data-hint="clear"><i data-icon="trash"></i></button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div id="board"></div>
+        <div id="empty" hidden><i data-icon="capture"></i><h3 data-text="empty"></h3><p data-text="emptyDetail"></p></div>
+      </div>
+      <footer>
+        <span data-text="organize"></span>
+        <button id="save" class="bare" data-hint="saveKey"><i data-icon="save"></i><span data-text="save"></span></button>
+      </footer>
+    </aside>
+  </main>
+  <input type="file" id="videoFile" accept="video/*,.webm,.mov,.mkv,.m4v,.mp4" hidden>
+  <input type="file" id="rebindFile" accept="video/*,.webm,.mov,.mkv,.m4v,.mp4" hidden>
+  <input type="file" id="projectFile" accept="application/json,.json" hidden>
+  <div id="menu" popover="auto"></div>
+  <div id="drop" hidden><div><i data-icon="folder"></i><span data-text="drop"></span></div></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-heading">
+      <h2 id="dialogTitle"></h2>
+      <button id="close" class="bare icon" data-hint="close"><i data-icon="close"></i></button>
+    </div>
+    <div id="body"></div>
+    <p id="alert" role="alert" hidden></p>
+    <div id="actions"></div>
+  </dialog>
+  <dialog id="task" aria-labelledby="taskTitle">
+    <h2 id="taskTitle"></h2>
+    <progress id="progress"></progress>
+    <button id="cancel" class="bare" data-text="cancel"></button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>FramePort needs JavaScript to read a local video. 请启用 JavaScript。</noscript>
+  <script src="src/core.js"></script>
+  <script src="src/film.js"></script>
+  <script src="src/media.js"></script>
+  <script src="src/output.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
