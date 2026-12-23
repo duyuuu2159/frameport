@@ -125,6 +125,7 @@
     png:['Contact sheet · PNG','高清分镜图 · PNG'],
     html:['Offline reader · HTML','离线阅读版 · HTML'],
     pdf:['Print / Save as PDF','打印 / 另存为 PDF'],
+    csv:['Edit list · CSV','剪辑清单 · CSV'],
     json:['Progress · JSON','进度清单 · JSON'],
     columns:['PNG columns','分镜图列数'],
     privacy:['Only captured stills and your text appear in visual exports. Progress needs the original video.','图文导出仅含取出的画面与标注。恢复进度时需重新选择原视频。'],
@@ -151,7 +152,10 @@
     cancelled:['Cancelled · No changes made','已取消，未更改分镜板'],
     failed:['Operation failed. Retry with a smaller file or fewer frames.','操作未完成。请重试或减少文件大小与画格数。']
   };
-  let lang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  const linkedLocale = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const linkedLanguage = ['zh', 'zh-cn', 'zh-hans'].includes(linkedLocale) ? 'zh'
+    : linkedLocale === 'en' ? 'en' : null;
+  let lang = linkedLanguage ?? (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
   const $ = id => document.getElementById(id);
   const t = key => words[key]?.[lang === 'zh' ? 1 : 0] || key;
   function icon(key) {

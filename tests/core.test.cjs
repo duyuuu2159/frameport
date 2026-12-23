@@ -218,6 +218,23 @@ test('reader refuses empty boards and non-JPEG sources', () => {
     assert.throws(()=>O.reader(state([entry]),'en'));
   }
 });
+
+test('CSV edit list preserves complete notes and quotes spreadsheet fields', () => {
+  const text = O.csv(state([row(200, 'cut, then "hold"'), row(100, '第二行\n保留')]));
+  assert.ok(text.startsWith('\uFEFF"frame","milliseconds","timecode","note"\r\n'));
+  assert.match(text, /"1","200","00:00\.200","cut, then ""hold"""/);
+  assert.match(text, /"2","100","00:00\.100","第二行\n保留"/);
+  assert.ok(text.endsWith('\r\n'));
+});
+test('CSV prefixes formula-like notes before spreadsheet parsing', () => {
+  for (const note of ['=1+1', '+1+1', '-1+1', '@SUM(1,1)', '\u200b=1+1']) {
+    const text = O.csv(state([row(100, note)]));
+    const escaped = "'" + note.replaceAll('"', '""');
+    assert.ok(text.includes(`"1","100","00:00.100","${escaped}"`), JSON.stringify(note));
+  }
+  const ordinary = O.csv(state([row(100, 'cut =1+1')]));
+  assert.ok(ordinary.includes('"cut =1+1"'));
+});
 test('shortening a PNG label does not alter the full HTML reader note', () => {
   const example='一二三四五六七八九';
   assert.deepEqual(C.wrap(example,4,2,x=>x.length),['一二三四','五六七…']);

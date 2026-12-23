@@ -8,13 +8,15 @@ FramePort is a local storyboard desk for a browser. Scrub a clip, capture indivi
 
 ![FramePort desktop with the six original Last Train West illustrations](docs/desktop-en.jpg)
 
+**Language links.** Open `frameport.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try it offline
 
 Download and extract the source tree. Double-click **index.html**, leaving the `src/` directory beside it. Or open the portable **frameport.html** by itself. Use a modern desktop Chromium browser with Canvas, dialog and popover support. The language button switches between English and Simplified Chinese.
 
 1. The original animated short *Last Train West* starts paused on the viaduct. Press play, then **C** to add a still. Click its caption to add a note.
 2. Drag a thumbnail onto another, or use its **⋯** menu to move it by position. Click any thumbnail to seek to that point. The clock-sort button restores chronological order. Undo reverses the entire last edit or sampling batch.
-3. Choose **Export → Contact sheet** to preview the PNG. For unabridged notes, export **Offline reader**.
+3. Choose **Export → Contact sheet** to preview the PNG. For unabridged notes, export **Offline reader** or the spreadsheet-friendly **Edit list CSV**.
 4. To try a real video, choose **Project → Open progress** and select [crossing.json](examples/crossing.json), then reconnect [crossing.webm](examples/crossing.webm). You should see six bilingual captions and a playhead at `00:06.250`. The [demo manifest](examples/last-train-west.json) needs no media file.
 
 [Touch layout](docs/mobile-zh.jpg) · [Export window](docs/export.jpg) · [Original animation source](src/film.js)
@@ -34,6 +36,7 @@ Download and extract the source tree. Double-click **index.html**, leaving the `
 | PNG sheet | Numbered stills, timestamps, title and abbreviated notes. Choose 1–4 columns. Up to 3840 px wide, reduced for tall sheets. |
 | Reader HTML | Standalone script-free page with embedded JPEG stills and complete text, in board order. Open locally; no original file needed. |
 | Print / PDF | Uses the browser print dialog and the reader’s two-column A4 layout. Choose portrait, 100%, headers/footers **off** to avoid browser-added local URLs. If blocked, print the downloaded reader. |
+| Edit list CSV | UTF-8 CSV with frame number, milliseconds, timecode and complete notes. Formula-like notes are apostrophe-prefixed to reduce spreadsheet formula execution risk. The file contains no video. |
 | Progress JSON | Editable title, notes, timestamps, order, playhead and source checks. No video, filename, original path, captured images, undo history or playback settings. |
 | Single JPEG | **⋯ → Save still** exports the captured JPEG, without timestamps or captions burned in. |
 

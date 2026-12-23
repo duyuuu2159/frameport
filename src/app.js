@@ -445,6 +445,12 @@
     close();
     if (type === 'png') run('rendering',png,t('download'));
     else if (type === 'json') save();
+    else if (type === 'csv') {
+      try {
+        download(new Blob([Output.csv(state())],{type:'text/csv;charset=utf-8'}),'frameport-timeline.csv');
+        toast(t('download'));
+      } catch (error) { report(error); }
+    }
     else {
       try {
         const html = Output.reader(state(),UI.lang);
@@ -469,7 +475,7 @@
   }
   function exportMenu() {
     pause();
-    const actions = [['png','photo'],['html','code'],['pdf','print'],['json','save']];
+    const actions = [['png','photo'],['html','code'],['pdf','print'],['csv','code'],['json','save']];
     const choices = [1,2,3,4].filter(n => n <= frames().length);
     const options = choices.map(n => `<option value="${n}">${n}</option>`).join('');
     dialog(t('export'),`<div class="export-grid">

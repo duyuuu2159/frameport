@@ -69,6 +69,28 @@ ${frames}
     return C.sheetPlan(state.entries.length, columns, source.width, source.height);
   }
 
+  // A spreadsheet-friendly edit list. Keep this independent from the reader
+  // export so notes remain complete instead of being shortened for a canvas.
+  function csv(state) {
+    const count = state.entries.length;
+    check(count > 0 && count <= C.limits.frames, 'count');
+    // CSV quotes protect delimiters, not spreadsheet formulas. Prefix risky cells
+    // (including those hidden behind leading whitespace or zero-width marks) with
+    // an apostrophe to reduce formula evaluation risk in spreadsheets.
+    const formulaLike = /^[\s\u200b-\u200f\u2060]*[=+\-@]/u;
+    const quote = value => {
+      const text = String(value);
+      const safe = formulaLike.test(text) ? "'" + text : text;
+      return '"' + safe.replaceAll('"', '""') + '"';
+    };
+    const rows = [['frame', 'milliseconds', 'timecode', 'note']];
+    for (const [index, entry] of state.entries.entries()) {
+      rows.push([index + 1, entry.ms, clock(entry.ms), C.clean(entry.note, C.limits.note)]);
+    }
+    // UTF-8 BOM keeps Chinese notes legible when the CSV is opened in Excel.
+    return '\uFEFF' + rows.map(row => row.map(quote).join(',')).join('\r\n') + '\r\n';
+  }
+
   async function paint(canvas, state, source, columns, lang, preview, signal, progress) {
     const g = plan(state, source, columns);
     const size = preview ? C.fit(g.width,g.height,840,860) : g;
@@ -119,5 +141,5 @@ ${frames}
       progress?.(i+1,state.entries.length);
     }
   }
-  return { reader, plan, paint };
+  return { reader, plan, paint, csv };
 });
