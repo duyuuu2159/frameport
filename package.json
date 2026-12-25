@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/core.test.cjs tests/package.test.cjs",
-    "portable": "node tools/inline.cjs",
+    "portable": "node tools/inline.cjs dist/frameport.html",
     "test:browser": "node tests/browser.cjs"
   },
   "engines": { "node": ">=20" },
