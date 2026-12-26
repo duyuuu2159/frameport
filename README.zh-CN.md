@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/frameport/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # FramePort
 
 [English](README.md) · [分镜阅读样本](examples/crossing-reader.html) · [进度格式](docs/progress.md) · [MIT 许可](LICENSE)

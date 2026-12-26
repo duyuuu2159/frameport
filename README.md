@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/frameport). This repository preserves the original versions and history.
+
 # FramePort
 
 [简体中文](README.zh-CN.md) · [Example storyboard](examples/crossing-reader.html) · [Progress format](docs/progress.md) · [MIT](LICENSE)
